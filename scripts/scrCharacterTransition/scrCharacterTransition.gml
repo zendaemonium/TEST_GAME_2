@@ -3,7 +3,9 @@
 /// @description	change player variables to fit global.characterIndex
 
 function characterTransition()
+
 {
+	
 	if global.characterIndex = 0
 		{
 			sprite_index = sprTamziPlaceIdle;
@@ -25,4 +27,6 @@ function characterTransition()
 			global.maxHealth = 2
 		}
 		global.health = global.maxHealth
+		global.mana = global.maxMana;
+		objPLAYER.state = PlayerState.STATEFREE;
 	}

@@ -3,6 +3,7 @@
 
 if immuneFrames == 0
 {
+	stateTransition(EnemyState.DAMAGED)
 	hp -= damageTaken
 	immuneFrames = immuneFrameMax
 	if hp <= 0 

@@ -1,3 +1,4 @@
+state = EnemyState.DEFAULT
 hp=100;
 damageTaken = 100;
 alive=true;
@@ -16,6 +17,18 @@ immuneFrames = 0
 
 poisonCooldownMaxFrames = 36
 poisonCooldownFrame = 0
+
+freezeFrames = 0
+
+function stateTransition(_state)
+{
+	state = _state;
+	if state = EnemyState.STUNNED
+	{
+		freezeframes = 20	
+	}
+	return state;
+}
 
 function lineOfSight(_target=objPLAYER, _viewX = x, _viewY = y)
 {
@@ -46,3 +59,11 @@ function lineOfSight(_target=objPLAYER, _viewX = x, _viewY = y)
 	}
 	return _canSeeTarget;
 }
+
+enum EnemyState {
+	DEFAULT,
+	PATROL,
+	ALERT,
+	DAMAGED,
+	STUNNED
+	}

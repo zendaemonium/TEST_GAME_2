@@ -2,26 +2,55 @@ event_inherited(); //use parent step event
 
 ysp+=0.1; //gravity
 
-if !aggro
-{
-	if distance_to_object(objPLAYER) < 400
-	{
-		aggro = true;
-	}
-}
-
 //walking behavior
-if aggro
-{
-	xsp = playerDirection * 2.5;
-}
-
-if place_meeting(x, y+1, objSolid) //check if on ground, set ysp to 0
-{
-	ysp=0;
-}
-
-image_xscale = playerDirection;
 
 //FIXME: Enemy movement code is janky. Can get stuck in wall
-move_and_collide(xsp, ysp, objSolid);
+
+
+switch(state) {
+    case EnemyState.DEFAULT:
+	stateTransition(EnemyState.PATROL)
+	break;
+        
+	case EnemyState.PATROL:
+		
+		//TO DO: make em wander around like little creatures
+		
+        if !aggro
+		{
+			if distance_to_object(objPLAYER) < 400
+			{
+				aggro = true;
+				
+			}
+		}
+		if aggro{
+			stateTransition(EnemyState.ALERT)
+		}
+		
+    break;
+        
+	case EnemyState.ALERT:
+        
+		image_xscale = playerDirection;
+		
+		if aggro
+		{
+			xsp = playerDirection * 2.5;
+		}
+		scrEnemyMove()
+        
+    break;
+		
+    case EnemyState.STUNNED:
+        
+		
+        
+    break;
+        
+    case EnemyState.DAMAGED:
+        
+		
+        
+    break;    
+}

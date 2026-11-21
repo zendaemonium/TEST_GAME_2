@@ -6,7 +6,7 @@ global.characterIndex = 0;
 global.maxHealth = 3;
 global.health = global.maxHealth; //fill health to max
 
-global.stamina = 100;
-
+global.maxMana = 12;
+global.mana = global.maxMana; //fill mana to max
 
 global.developerControls = instance_create_layer(0,0,layer,objDeveloperControls);

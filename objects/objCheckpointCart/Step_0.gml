@@ -28,9 +28,7 @@ else if selecting == true
 	{
 			//SWITCHING CHARACTER
 			selecting =  false;
-			objPLAYER.state = PlayerState.STATEFREE;
 			global.characterIndex = selectIndex;
-			global.health = global.maxHealth;
 			with objPLAYER
 			{
 				characterTransition();
