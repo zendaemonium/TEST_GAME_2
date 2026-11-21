@@ -1,21 +1,13 @@
 event_inherited(); //use parent step event
 
-ysp+=0.1; //gravity
-
-//walking behavior
-
-//FIXME: Enemy movement code is janky. Can get stuck in wall
-
-
 switch(state) {
     case EnemyState.DEFAULT:
-	stateTransition(EnemyState.PATROL)
+		stateTransition(EnemyState.PATROL)
 	break;
         
 	case EnemyState.PATROL:
-		
-		//TO DO: make em wander around like little creatures
-		
+	
+		//TO DO: make em wander around like little creature
         if !aggro
 		{
 			if distance_to_object(objPLAYER) < 400
@@ -31,17 +23,18 @@ switch(state) {
     break;
         
 	case EnemyState.ALERT:
-        
+  
 		image_xscale = playerDirection;
 		
 		if aggro
 		{
 			xsp = playerDirection * 2.5;
 		}
-		scrEnemyMove()
+		scrEnemyMove();
         
     break;
 		
+	//These states (STUNNED AND DAMAGED) are covered by parent
     case EnemyState.STUNNED:
         
 		

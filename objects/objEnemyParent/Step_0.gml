@@ -1,38 +1,33 @@
 playerDirection = sign(objPLAYER.x-x);
 
-if immuneFrames >0
+if immuneFrames > 0
 {
 	immuneFrames --;	//subtract 1
+}
+if freezeFrames > 0
+{
+	freezeFrames --; //subtract 1
 }
 
 switch (state) {
     case EnemyState.DEFAULT:
-        //Default State
-		
-        
+        //Default State is defined by children
     break;
         
     case EnemyState.STUNNED:
-	    var _onGround  = false;
-        if freezeFrames <= 0
+		//move until touching ground, then transition to DEFAULT state
+		onGround = scrEnemyMove();
+		if onGround == true
 		{
-			_onGround = scrEnemyMove()
+			stateTransition(EnemyState.DEFAULT);
 		}
-		else 
-		{
-			freezeframes -= 1
-		}
-		if _onGround = true
-			{
-				stateTransition(EnemyState.DEFAULT)
-			}
-        
     break;
         
     case EnemyState.DAMAGED:
-		
-        stateTransition(EnemyState.STUNNED)
-		
-		
+		//transition to STUNNED state when freezeFrames hits 0
+		if freezeFrames <= 0
+		{
+			stateTransition(EnemyState.STUNNED);
+		}
     break;    
 }

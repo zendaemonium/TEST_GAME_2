@@ -5,7 +5,7 @@ yTopHalf = y-100
 
 if global.developerModeActive
 {
-	var _canSeePlayer = lineOfSight(objPLAYER,xTopHalf, yTopHalf);
+	var _canSeePlayer = scrLineOfSight(objPLAYER,xTopHalf, yTopHalf);
 	draw_text(x+200, y-100,"can see player = " + string(_canSeePlayer))
 }
 
