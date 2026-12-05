@@ -26,7 +26,7 @@ function characterTransition()
 			sprite_index = sprMallaidhPlace;
 			global.maxHealth = 2
 		}
-		global.health = global.maxHealth
+		global.hp = global.maxHealth
 		global.mana = global.maxMana;
 		objPLAYER.state = PlayerState.STATEFREE;
 	}

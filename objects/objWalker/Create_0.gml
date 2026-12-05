@@ -7,9 +7,15 @@ patrolTimer = 0
 stateTransition = function(_state)
 {
 	stateTransitionDefault(_state);
+	if _state == EnemyState.DAMAGED
+	{
+		freezeFrames = 5; //freeze frames on enemy when being hit
+	}
+	
 	if _state == EnemyState.PATROL
 	{
 		patrolstate = 2
 		//set territory
 	}
 }
+

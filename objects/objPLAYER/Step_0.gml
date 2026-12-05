@@ -1,17 +1,22 @@
 mask_index = defaultMask;
 
+if onGround
+{
+	scrGroundCheck()
+}
+
 switch(state){
 	case PlayerState.STATEFREE:
 	
 		xsp=0;
 		if keyboard_check(vk_left) //player controls
 		{
-			xsp=-maxspeed;
+			xsp=-maxspeed*xspMultiplier;
 		}
 
 		if keyboard_check(vk_right)
 		{
-			xsp=+maxspeed;
+			xsp=+maxspeed*xspMultiplier;
 		}
 		
 		//move player and store if they are on the ground
@@ -20,7 +25,7 @@ switch(state){
 		//if on the ground, player can jump
 		if onGround and keyboard_check(vk_up)
 		{
-			ysp=jumpspeed;
+			ysp=jumpspeed*jumpHeightMultiplier;
 		}
 		
 		if keyboard_check_pressed(ord("Z")) // attack!
@@ -58,13 +63,13 @@ switch(state){
 		//move player and store if they are on the ground
 		onGround = scrPlayerMove(xsp, ysp, collidables);
 		
-		if onGround 
+		if onGround == true
 		{
 			xsp = 0;
 		}
 		
 		stunDuration-=1;
-		if stunDuration==0
+		if stunDuration==0 or onGround == true
 		{
 			stateTransition(PlayerState.STATEFREE);
 		}
@@ -146,7 +151,7 @@ if bbox_top > room_height {
 	y = currentGrace.bbox_bottom;
 	ysp=0;
 	ysp=0;
-	global.health-=1;
+	global.hp-=1;
 }
 	
 	

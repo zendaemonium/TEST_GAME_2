@@ -43,7 +43,7 @@ enum EnemyState {
 function stateTransitionDefault(_state)
 {
 	if _state == EnemyState.DAMAGED {
-		freezeFrames = 20;
+		freezeFrames = 20; //freeze frames on enemy when being hit
 	}
 	
 	if _state == EnemyState.STUNNED

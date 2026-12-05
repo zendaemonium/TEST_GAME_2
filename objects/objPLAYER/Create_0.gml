@@ -8,6 +8,9 @@ maxspeed=6;
 jumpspeed=-7;
 grav=0.2;
 currentGrace=noone;
+additionalXSpeed = 0
+xspMultiplier = 1
+jumpHeightMultiplier = 1
 
 defaultMask = mask_index;
 
@@ -53,7 +56,7 @@ function stateTransition(_stateTo)
 			xsp=0;
 			ysp=0;
 			inControl=false;
-			stunDuration=60;
+			stunDuration=30;
 		break;	
 	}
 	//switch state variable to new state

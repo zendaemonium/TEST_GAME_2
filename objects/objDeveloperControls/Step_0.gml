@@ -24,11 +24,11 @@ if global.developerModeActive
 	}
 	if keyboard_check_pressed(186) //lose one health ;
 	{
-		global.health -=1
+		global.hp -=1
 	}
 	if keyboard_check_pressed(222) // gain on health '
 	{
-		global.health +=1
+		global.hp +=1
 	}
 	if keyboard_check_pressed(221) // next horseman ]
 	{

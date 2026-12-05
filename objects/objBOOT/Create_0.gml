@@ -4,7 +4,7 @@ display_set_gui_size(1920,1080);
 global.characterIndex = 0;
 
 global.maxHealth = 3;
-global.health = global.maxHealth; //fill health to max
+global.hp = global.maxHealth; //fill health to max
 
 global.maxMana = 12;
 global.mana = global.maxMana; //fill mana to max
