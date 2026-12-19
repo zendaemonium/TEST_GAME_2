@@ -39,6 +39,15 @@ if global.developerModeActive
 	draw_text_scribble(_x, _y, "ysp: \t\t" + string_format(objPLAYER.ysp, 1, 2));
 	_y+=_spacing;
 	
+    draw_text_scribble(_x, _y, "xacc: \t\t" + string_format(objPLAYER.xacc, 1, 2));
+	_y+=_spacing;
+	
+	draw_text_scribble(_x, _y, "yacc: \t\t" + string_format(objPLAYER.yacc, 1, 2));
+	_y+=_spacing;
+    
+    draw_text_scribble(_x, _y, "Onground: \t\t" + (objPLAYER.onGround ? "True" : "False"));
+	_y+=_spacing;
+    
 	draw_text_scribble(_x, _y, "Character Index: " + string(global.characterIndex));
 	_y+=_spacing;
 	

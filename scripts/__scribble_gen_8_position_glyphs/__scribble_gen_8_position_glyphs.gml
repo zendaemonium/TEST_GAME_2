@@ -88,7 +88,7 @@ function __scribble_gen_8_position_glyphs()
             
             #region Figure out what order words should come in
             
-            // TODO - Do this whilst building lines
+            // TO DO - Do this whilst building lines
             
             var _line_stretch_count = 0;
             var _stretch_bidi       = _word_grid[# _line_word_start, __SCRIBBLE_GEN_WORD.__BIDI];

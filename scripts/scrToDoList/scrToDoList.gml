@@ -1,6 +1,6 @@
 /*
 
-to do:
+TO DO LIST
 
 make rest of placeholder art
 

@@ -1,7 +1,6 @@
 
 /// @function		characterTransition()
 /// @description	change player variables to fit global.characterIndex
-
 function characterTransition()
 
 {

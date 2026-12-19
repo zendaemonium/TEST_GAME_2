@@ -68,10 +68,16 @@ function scrMove(_xsp,_ysp,_collidables){
 	}
 	
     y+=_ysp;
+
+	if _ysp<0 and !_yCollision{
+		_grounded = false;
+	}
+	
 	//round when colliding
 	if _yCollision {
-		y = round(y);	
+		y = round(y);
 	}
+	
 #endregion//===================================================
 	
 	//return struct with results
@@ -86,8 +92,9 @@ function scrMove(_xsp,_ysp,_collidables){
 
 /// @function scrMovePlayer()
 /// @description Adds acceleration, moves player, then updates to new xsp and ysp. Returns if on ground(true or false)
+/// @param {Bool} [_setGravity] Whether to automatically set yacc based on grav (default is false)
 /// @return {Bool} grounded
-function scrMovePlayer(){
+function scrMovePlayer(_setGravity = false){
 	//Get Velocity and add acceleration
 	var _xsp = xsp;
 	var _ysp = ysp;
@@ -101,8 +108,17 @@ function scrMovePlayer(){
 	xsp = _movementInfo.xsp;
 	ysp = _movementInfo.ysp;
 	
+    if _setGravity {
+        if _movementInfo.grounded{
+            yacc = 0;
+        } else {
+            yacc = grav
+        }
+    }
 	return _movementInfo.grounded;
 }
+
+
 
 /// @function scrMoveEnemy({_collidables})
 /// @description Moves enemy and adds acceleration if applicable
@@ -124,10 +140,13 @@ function scrMoveEnemy(_collidables = objPLAYER.collidables, _useGravity = true){
 	_xsp += xacc;
 	_ysp += yacc;
 	
-	var movementInfo = scrMove(_xsp,_ysp,_collidables);
+	var _movementInfo = scrMove(_xsp,_ysp,_collidables);
+    
+    xsp = _movementInfo.xsp;
+	ysp = _movementInfo.ysp;
 	
 	if _useGravity {
-		if movementInfo.grounded == false {
+		if _movementInfo.grounded == false {
 			yacc = grav
 		} else {
 			ysp = 0;	
@@ -135,6 +154,6 @@ function scrMoveEnemy(_collidables = objPLAYER.collidables, _useGravity = true){
 		}
 	}
 
-	return movementInfo.grounded;
+	return _movementInfo.grounded;
 }
 

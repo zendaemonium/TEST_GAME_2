@@ -1,5 +1,5 @@
-x+=xsp
-y+=ysp
+x+=xsp;
+y+=ysp;
 
-xsp+=xacc
-ysp+=yacc
+xsp+=xacc;
+ysp+=yacc;

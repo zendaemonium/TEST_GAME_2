@@ -32,5 +32,5 @@
     "path":"sprites/sprRectangleBlue/sprRectangleBlue.yy",
   },
   "spriteMaskId":null,
-  "visible":false,
+  "visible":true,
 }

@@ -34,7 +34,7 @@ switch(state) {
 					patrolState = 2
 				}
 				xsp = 2*dir
-				onGround = scrEnemyMove()
+				onGround = scrMoveEnemy()
 				if scrEdgeDetection() == true
 				{
 					patrolState = 1
@@ -70,7 +70,7 @@ switch(state) {
 		{
 			xsp = playerDirection * 4;
 		}
-		scrEnemyMove();
+		scrMoveEnemy();
         
     break;
 		

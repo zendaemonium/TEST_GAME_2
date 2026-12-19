@@ -6,8 +6,19 @@ if state == PlayerState.STATEHURT{
 
 draw_sprite_ext(sprite_index, image_index, x, y, dir, 1, 0, _color, image_alpha);
 
-draw_set_color(c_white); //default
-
-if global.developerModeActive and state == PlayerState.STATEPARRY{
+//DEV VISUAL STUFF 
+if global.developerModeActive{
+    //draw hitbox and parry box
+    draw_set_alpha(0.5);
+    draw_set_colour(c_purple);
     draw_rectangle(bbox_left,bbox_top,bbox_right,bbox_bottom,0);
+    
+    if state == PlayerState.STATEPARRY{
+        draw_set_alpha(0.8);
+        draw_set_colour(c_white);
+        draw_rectangle(bbox_left,bbox_top,bbox_right,bbox_bottom,0);
+    }
 }
+
+draw_set_alpha(1); //default
+draw_set_color(c_white); //default

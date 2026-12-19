@@ -2,7 +2,7 @@ function scrPlayerSpecial(){
 
 if global.characterIndex == 0 // tamzi special call
 {
-	if objPLAYER.onGround = false
+	if objPLAYER.onGround == false
 	{
 		with objPLAYER
 		{

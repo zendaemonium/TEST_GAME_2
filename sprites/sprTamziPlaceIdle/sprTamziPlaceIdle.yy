@@ -3,7 +3,7 @@
   "%Name":"sprTamziPlaceIdle",
   "bboxMode":2,
   "bbox_bottom":174,
-  "bbox_left":13,
+  "bbox_left":15,
   "bbox_right":55,
   "bbox_top":-3,
   "collisionKind":1,

@@ -4,6 +4,8 @@ state = EnemyState.DEFAULT
 //CORE STATS
 hp=100;
 damageTaken = 100;
+
+#macro knockback_enemy_default 3 //constant
 knockbackTaken = -1; //this number leads to the "default" knockback value, see below
 
 
@@ -43,23 +45,19 @@ enum EnemyState {
 function stateTransitionDefault(_state)
 {
 	if _state == EnemyState.DAMAGED {
-		freezeFrames = 20; //freeze frames on enemy when being hit
+		freezeFrames = 5; //freeze frames on enemy when being hit
 	}
 	
 	if _state == EnemyState.STUNNED
 	{
-		if knockbackTaken == -1
-		// how extreme the knockback is
+		var _knockbackMultiplier = 1;
+		if knockbackTaken != -1
 		{
-			xsp = -3*playerDirection;
-			ysp = -1.5;
+			_knockbackMultiplier = knockbackTaken;
 		}
-		else
-		{
-			xsp = -knockbackTaken*playerDirection;
-			ysp = -knockbackTaken;
-		}
-		onGround = false;
+		
+		xsp = knockback_enemy_default * -playerDirection * _knockbackMultiplier
+		ysp = -1.5 * _knockbackMultiplier;
 	}
 	state = _state;
 	return state;

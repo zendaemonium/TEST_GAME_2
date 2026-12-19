@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scrGroundCheck",
+  "%Name":"scrGroundTypeCheck",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scrGroundCheck",
+  "name":"scrGroundTypeCheck",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

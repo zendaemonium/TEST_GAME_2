@@ -12,7 +12,7 @@ maxSpeed = 15
 collidables = [];
 array_copy(collidables,0,objPLAYER.collidables,0,array_length(objPLAYER.collidables));
 
-array_push(collidables, objArrow) //TO DO: might not want it to collide with arrow
+array_push(collidables, objArrow) //TODO: might not want it to collide with arrow
 
 
 startRicochet = function () 
