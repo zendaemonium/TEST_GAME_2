@@ -8,9 +8,16 @@ maxspeed=6;
 jumpspeed=-7;
 grav=0.2;
 currentGrace=noone;
-additionalXSpeed = 0
-xspMultiplier = 1
-jumpHeightMultiplier = 1
+additionalXSpeed = 0;
+xspMultiplier = 1;
+jumpHeightMultiplier = 1;
+framesSinceLastAttack = 0;
+framesSinceFirstAttack = 0;
+comboLengthCurrent = 0;
+comboLengthMax = 1;
+comboCooldown = 60;
+stateFrames = 0;
+parryDuration = 10;
 
 defaultMask = mask_index;
 
@@ -26,8 +33,9 @@ enum PlayerState
 	STATEDANCE,
 	STATELEAVE,
 	STATESELECT,
-	STATEAIM,
 	STATETAMSLAM,
+	STATEAIM,
+	STATEPARRY,
 
 }
 
@@ -59,9 +67,35 @@ function stateTransition(_stateTo)
 			stunDuration=30;
 		break;	
 	}
+	
+	stateFrames = 0
+	
 	//switch state variable to new state
 	state=_stateTo;
 	return	1;
 }
 
 characterTransition(); //transition to correct character upon spawn
+
+attackPressed = function()
+{
+	
+	var _canAttack = scrPlayerAttack()
+	
+	// NOW WE ARE ATTACKING!!
+	if _canAttack == true
+	{
+		framesSinceLastAttack = 0;
+		if comboLengthCurrent == 0
+		{
+			framesSinceFirstAttack = 0;
+		}
+		comboLengthCurrent +=1;
+		with (objHitboxMelee)
+		{
+			active = true;
+			activeFrames = ATTACKDURATION;
+		}	
+	}
+
+}

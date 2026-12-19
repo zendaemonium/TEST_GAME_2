@@ -49,9 +49,10 @@ function stateTransitionDefault(_state)
 	if _state == EnemyState.STUNNED
 	{
 		if knockbackTaken == -1
+		// how extreme the knockback is
 		{
-			xsp = -2*playerDirection;
-			ysp = -2;
+			xsp = -3*playerDirection;
+			ysp = -1.5;
 		}
 		else
 		{

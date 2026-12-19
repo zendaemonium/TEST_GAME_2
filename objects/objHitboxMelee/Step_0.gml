@@ -1,26 +1,54 @@
-if global.characterIndex == 0 // tamzi hitbox
+if global.characterIndex == 0 // tamzi hitbox, reach 110
 {
-	image_xscale = 2
-	x = objPLAYER.x+(objPLAYER.dir*100);
-	y = objPLAYER.y-(100);
+	
+	if objPLAYER.dir == 1
+	{
+	scrSetBounds(objPLAYER.bbox_right, objPLAYER.bbox_top, objPLAYER.bbox_right+110, objPLAYER.bbox_bottom)
+	}
+	else
+	{
+	scrSetBounds(objPLAYER.bbox_left-110, objPLAYER.bbox_top, objPLAYER.bbox_left, objPLAYER.bbox_bottom)
+	}
+
 }
-else if global.characterIndex == 1 //sekhet hitbox, REVISE
+else if global.characterIndex == 1 //sekhet hitbox, reach 75
 {
-	image_xscale = 1
-	x = objPLAYER.x+(objPLAYER.dir*50);
-	y = objPLAYER.y-(30);
+	
+	if objPLAYER.dir == 1
+	{
+	scrSetBounds(objPLAYER.bbox_right, objPLAYER.bbox_top+20, objPLAYER.bbox_right+75, objPLAYER.bbox_bottom)
+	}
+	else
+	{
+	scrSetBounds(objPLAYER.bbox_left-75, objPLAYER.bbox_top+20, objPLAYER.bbox_left, objPLAYER.bbox_bottom)
+	}
+	
 }
-else if global.characterIndex == 2 //dayan hitbox, REVISE
+else if global.characterIndex == 2 //dayan hitbox, reach 90
 {
-	image_xscale = 1.50
-	x = objPLAYER.x+(objPLAYER.dir*50);
-	y = objPLAYER.y-(30);
+	
+	if objPLAYER.dir == 1
+	{
+	scrSetBounds(objPLAYER.bbox_right, objPLAYER.bbox_top+10, objPLAYER.bbox_right+90, objPLAYER.bbox_bottom)
+	}
+	else
+	{
+	scrSetBounds(objPLAYER.bbox_left-90, objPLAYER.bbox_top+10, objPLAYER.bbox_left, objPLAYER.bbox_bottom)
+	}
+	
 }
-else if global.characterIndex == 3 //mallaidh hitbox
+else if global.characterIndex == 3 //mallaidh hitbox, reach 50
 {
-	image_xscale = 1
-	x = objPLAYER.x+(objPLAYER.dir*50);
-	y = objPLAYER.y-(30);
+	
+	if objPLAYER.dir == 1
+	{
+	scrSetBounds(objPLAYER.bbox_right, objPLAYER.bbox_top+40, objPLAYER.bbox_right+50, objPLAYER.bbox_bottom)
+	}
+	else
+	{
+	scrSetBounds(objPLAYER.bbox_left-50, objPLAYER.bbox_top+40, objPLAYER.bbox_left, objPLAYER.bbox_bottom)
+	}
+	
 }
 		
 if active 
@@ -33,3 +61,14 @@ if active
 }
 
 visible = active;
+
+if not active
+{
+	imageIndex=0
+}
+else
+{
+	imageIndex += 0.2	
+}
+
+imageIndex = clamp(imageIndex,0,2)

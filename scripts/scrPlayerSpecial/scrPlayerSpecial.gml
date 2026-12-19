@@ -2,13 +2,21 @@ function scrPlayerSpecial(){
 
 if global.characterIndex == 0 // tamzi special call
 {
-	with objPLAYER
+	if objPLAYER.onGround = false
 	{
-		stateTransition(PlayerState.STATETAMSLAM)	
+		with objPLAYER
+		{
+			stateTransition(PlayerState.STATETAMSLAM)	
+		}
 	}
 }
 else if global.characterIndex == 1 //sekhet special call
 {
+	var _num = instance_number(objSekhetSword);
+	if _num > 1
+	{
+		return false
+	}
 	with objPLAYER
 	{
 		stateTransition(PlayerState.STATEAIM)	
@@ -16,7 +24,7 @@ else if global.characterIndex == 1 //sekhet special call
 }
 else if global.characterIndex == 2 //dayan special call
 {
-	//zilch
+	stateTransition(PlayerState.STATEPARRY)	
 }
 else if global.characterIndex == 3 //mallaidh special call
 {	

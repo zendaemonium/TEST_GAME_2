@@ -9,6 +9,7 @@ if freezeFrames > 0
 	freezeFrames --; //subtract 1
 }
 
+
 switch (state) {
     case EnemyState.DEFAULT:
         //Default State is defined by children
@@ -16,7 +17,7 @@ switch (state) {
         
     case EnemyState.STUNNED:
 		//move until touching ground, then transition to DEFAULT state
-		onGround = scrEnemyMove();
+		onGround = scrMoveEnemy();
 		if onGround == true
 		{
 			stateTransition(EnemyState.DEFAULT);

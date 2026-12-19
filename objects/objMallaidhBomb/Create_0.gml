@@ -1,4 +1,7 @@
 event_inherited()
+isEnemy = false
+
+yacc = 0.3
 
 collidables = [];
 array_copy(collidables,0,objPLAYER.collidables,0,array_length(objPLAYER.collidables));

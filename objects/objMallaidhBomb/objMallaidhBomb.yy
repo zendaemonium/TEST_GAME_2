@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sprMallaidhBomb",
-    "path":"sprites/sprMallaidhBomb/sprMallaidhBomb.yy",
+    "name":"Sprite49",
+    "path":"sprites/Sprite49/Sprite49.yy",
   },
   "spriteMaskId":null,
   "visible":true,

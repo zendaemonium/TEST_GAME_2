@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"sprCentaurBottomPlace",
   "bboxMode":2,
-  "bbox_bottom":166,
+  "bbox_bottom":159,
   "bbox_left":75,
   "bbox_right":241,
   "bbox_top":48,

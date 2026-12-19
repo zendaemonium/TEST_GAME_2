@@ -7,6 +7,6 @@ function scrSetBounds(_x1,_y1,_x2,_y2){
     image_yscale = abs(_y2-_y1)/sprite_get_height(sprite_index);
     
     
-    x = _leftX+(sprite_xoffset*image_xscale);
-    y = _y1+(sprite_yoffset*image_yscale);
+    x = _leftX+(sprite_get_xoffset(sprite_index)*image_xscale);
+    y = _y1+(sprite_get_yoffset(sprite_index)*image_yscale);
 }

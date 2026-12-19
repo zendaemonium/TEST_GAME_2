@@ -16,24 +16,31 @@ else
 	topHalfDir = playerAngle+180
 }
 
-if timer >0
-{
-	timer -=1
-}
-if timer <=0 and scrLineOfSight(objPLAYER,xTopHalf, yTopHalf) == true
-{
-		//create an arrow
-		var _arrow = instance_create_layer(xTopHalf-20,yTopHalf-10,layer,objArrow);
+switch (state) {
+    case EnemyState.DEFAULT:
+        //Default State is defined by children
+
+	if timer >0
+	{
+		timer -=1
+	}
+	if timer <=0 and scrLineOfSight(objPLAYER,xTopHalf, yTopHalf) == true
+	{
+			//create an arrow
+			var _arrow = instance_create_layer(xTopHalf-20,yTopHalf-10,layer,objArrow);
 		
-		var _speed = 20
-		var _arrowXspeed = lengthdir_x(_speed, playerAngle)
-		var _arrowYspeed = lengthdir_y(_speed, playerAngle)
-		// TO DO: influence angle based off of prediction for movement
+			var _speed = 20
+			var _arrowXspeed = lengthdir_x(_speed, playerAngle)
+			var _arrowYspeed = lengthdir_y(_speed, playerAngle)
+			// TO DO: influence angle based off of prediction for movement
 		
-		_arrow.xsp = _arrowXspeed
-		_arrow.ysp = _arrowYspeed
-		_arrow.yacc = 0.1;
+			_arrow.xsp = _arrowXspeed
+			_arrow.ysp = _arrowYspeed
+			_arrow.yacc = 0.1;
 		
 		
-		timer=reloadTime
+			timer=reloadTime
+	}
+
+	    break;
 }
